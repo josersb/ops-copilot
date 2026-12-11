@@ -1,0 +1,58 @@
+[project]
+name = "ops-copilot"
+version = "0.1.0"
+description = "MCP tool server, LangGraph agent and cited RAG over an operations runbook"
+readme = "README.md"
+authors = [
+    { name = "josersb", email = "josersb@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "fastembed>=0.9.1",
+    "langchain-openai>=1.8.8",
+    "langgraph>=1.2.25",
+    "mcp>=2.3.0",
+    "sqlite-vec>=0.1.9",
+]
+
+[project.scripts]
+ops-copilot = "ops_copilot.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["live: requires a real LLM API key and network access"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["src", "tests", "evals"]
+ignore_missing_imports = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["sqlite_vec.*", "fastembed.*"]
+ignore_missing_imports = true
