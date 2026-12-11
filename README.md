@@ -140,6 +140,7 @@ unanswerable credential question, and a guarded incident proposal.
 uv run pytest          # 39 tests, no network, no model download
 uv run ruff check
 uv run mypy .
+./scripts/privacy-audit.sh   # anti-leak gate; run it before publishing
 ```
 
 The test suite uses a deterministic hashing embedder (`OPS_COPILOT_EMBEDDER=hashing`)
