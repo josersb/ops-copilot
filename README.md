@@ -180,3 +180,7 @@ docs/             the synthetic runbook, asset guide and escalation policy
 evals/            5 cases + runner (offline and live)
 tests/            39 offline tests
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
